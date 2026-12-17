@@ -54,7 +54,7 @@ class _HomeChartState extends State<HomeChart> {
     }
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
       child: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardTheme.color ?? scheme.surface,
@@ -77,7 +77,9 @@ class _HomeChartState extends State<HomeChart> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(
+                      child: SizedBox(
+                        height: MediaQuery.textScalerOf(context).scale(14) * 2.6,
+                        child: Text(
                         widget.label,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -89,6 +91,7 @@ class _HomeChartState extends State<HomeChart> {
                               : scheme.onSurfaceVariant,
                         ),
                       ),
+                      ),
                     ),
                     if (!isEmpty)
                       Icon(Icons.chevron_right_rounded,
@@ -99,16 +102,19 @@ class _HomeChartState extends State<HomeChart> {
             ),
             const SizedBox(height: 8),
             Text(
-              isEmpty ? '0' : widget.primaryValue,
+              widget.primaryValue,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: widget.isDesktop ? 28 : 16,
                 fontWeight: FontWeight.w600,
                 color: scheme.onSurface,
               ),
             ),
-            if (!isEmpty)
-              Text(
+            Text(
                 widget.secondaryValue,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 12, color: widget.color),
               ),
             const SizedBox(height: 8),
@@ -118,7 +124,8 @@ class _HomeChartState extends State<HomeChart> {
                   ? Center(
                       child: Text(
                         AppLocalizations.of(context)!.noData,
-                        style: TextStyle(color: scheme.onSurfaceVariant),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
                       ),
                     )
                   : CustomLineChart(
