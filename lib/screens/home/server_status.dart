@@ -20,19 +20,10 @@ class ServerStatusWidget extends StatelessWidget {
     final textScaleFactor = MediaQuery.of(context).textScaler.scale(1);
 
     return Padding(
-      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+      padding: const EdgeInsets.only(left: 8, right: 8, bottom: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            AppLocalizations.of(context)!.serverStatus,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-              color: Theme.of(context).colorScheme.onSurface
-            ),
-          ),
-          const SizedBox(height: 16),
           GridView(
             primary: false,
             shrinkWrap: true,
@@ -40,9 +31,9 @@ class ServerStatusWidget extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: width > 700 ? 4 : 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              mainAxisExtent: 70*textScaleFactor
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+              mainAxisExtent: 56*textScaleFactor
             ),
             children: [
               StatusBox(
