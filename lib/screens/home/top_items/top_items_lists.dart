@@ -34,17 +34,6 @@ class TopItemsLists extends StatelessWidget {
     final logsProvider = Provider.of<LogsProvider>(context);
     final clientsProvider = Provider.of<ClientsProvider>(context);
 
-    List<Widget> bottom = [
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Divider(
-          thickness: 1,
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
-        ),
-      ),
-      const SizedBox(height: 16),
-    ];
-
     void filterDomainLogs({required String value}) {
       logsProvider.setSearchText(value);
       logsProvider.setSelectedClients(null);
@@ -173,7 +162,7 @@ class TopItemsLists extends StatelessWidget {
                   ],
                   onTapEntry: (v) => filterDomainLogs(value: v.toString()),
                 ),
-                if (item.key < order.length - 1) ...bottom
+
               ],
             );
              
@@ -201,7 +190,7 @@ class TopItemsLists extends StatelessWidget {
                   ],
                   onTapEntry: (v) => filterDomainLogs(value: v),
                 ),
-                if (item.key < order.length - 1) ...bottom
+
               ],
             );
                   
@@ -233,7 +222,7 @@ class TopItemsLists extends StatelessWidget {
                   ],
                   onTapEntry: (v) => filterClientLogs(value: v),
                 ),
-                if (item.key < order.length - 1) ...bottom
+
               ],
             );
 
@@ -256,7 +245,7 @@ class TopItemsLists extends StatelessWidget {
                         )
                       ],
                     ),
-                    if (item.key < order.length - 1) ...bottom
+
                   ],
                 )
               : const SizedBox();
@@ -280,7 +269,7 @@ class TopItemsLists extends StatelessWidget {
                         )
                       ],
                     ),
-                    if (item.key < order.length - 1) ...bottom
+
                   ],
                 ) 
               : const SizedBox();
