@@ -101,7 +101,7 @@ class _HomeChartState extends State<HomeChart> {
             Text(
               isEmpty ? '0' : widget.primaryValue,
               style: TextStyle(
-                fontSize: 28,
+                fontSize: widget.isDesktop ? 28 : 22,
                 fontWeight: FontWeight.w600,
                 color: scheme.onSurface,
               ),
@@ -113,7 +113,7 @@ class _HomeChartState extends State<HomeChart> {
               ),
             const SizedBox(height: 12),
             SizedBox(
-              height: 80,
+              height: widget.isDesktop ? 80 : 60,
               child: isEmpty
                   ? Center(
                       child: Text(
