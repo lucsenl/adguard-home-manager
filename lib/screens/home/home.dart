@@ -90,7 +90,7 @@ class _HomeState extends State<Home> {
                 child: Builder(
                   builder: (context) => RefreshIndicator(
                     color: Theme.of(context).colorScheme.primary,
-                    displacement: 110,
+                    displacement: 48,
                     onRefresh: () async {
                       final result = await statusProvider.getServerStatus();
                       if (mounted && result == false) {
@@ -130,10 +130,13 @@ class _HomeState extends State<Home> {
                         if (statusProvider.loadStatus == LoadStatus.loaded) SliverList.list(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                              padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
                               child: Card(
                                 margin: EdgeInsets.zero,
                                 child: ExpansionTile(
+                                  dense: true,
+                                  shape: const Border(),
+                                  collapsedShape: const Border(),
                                   title: Text(AppLocalizations.of(context)!.serverStatus),
                                   leading: Icon(statusProvider.serverStatus!.generalEnabled
                                     ? Icons.gpp_good_rounded : Icons.gpp_bad_rounded),
@@ -146,13 +149,13 @@ class _HomeState extends State<Home> {
                             if (appConfigProvider.combinedChartHome == false) Wrap(
                               children: [
                                 FractionallySizedBox(
-                                  widthFactor: width >= 1024 ? 0.25 : 0.5,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.dnsQueries, 
                                     label: AppLocalizations.of(context)!.dnsQueries, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numDnsQueries, Platform.localeName), 
                                     secondaryValue: "${doubleFormat(statusProvider.serverStatus!.stats.avgProcessingTime*1000, Platform.localeName)} ms",
-                                    color: const Color(0xff5b5b5b),
+                                    color: Theme.of(context).brightness == Brightness.dark ? const Color(0xffa4a4a4) : const Color(0xff5b5b5b),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -166,7 +169,7 @@ class _HomeState extends State<Home> {
                                   ),
                                 ),
                                 FractionallySizedBox(
-                                  widthFactor: width >= 1024 ? 0.25 : 0.5,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.blockedFiltering, 
                                     label: AppLocalizations.of(context)!.blockedFilters, 
@@ -185,7 +188,7 @@ class _HomeState extends State<Home> {
                                   ),
                                 ),
                                 FractionallySizedBox(
-                                  widthFactor: width >= 1024 ? 0.25 : 0.5,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.replacedSafebrowsing, 
                                     label: AppLocalizations.of(context)!.malwarePhishingBlocked, 
@@ -204,7 +207,7 @@ class _HomeState extends State<Home> {
                                   ),
                                 ),
                                 FractionallySizedBox(
-                                  widthFactor: width >= 1024 ? 0.25 : 0.5,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.replacedParental, 
                                     label: AppLocalizations.of(context)!.blockedAdultWebsites, 
@@ -231,26 +234,6 @@ class _HomeState extends State<Home> {
                               child: CombinedHomeChart(),
                             ),
                                   
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                              child: Card(
-                                margin: EdgeInsets.zero,
-                                child: Column(
-                                  children: [
-                                    ListTile(title: Text(AppLocalizations.of(context)!.statistics,
-                                      style: Theme.of(context).textTheme.titleMedium)),
-                                    for (final entry in <MapEntry<String, String>>[
-                                      MapEntry(AppLocalizations.of(context)!.dnsQueries, intFormat(statusProvider.serverStatus!.stats.numDnsQueries, Platform.localeName)),
-                                      MapEntry(AppLocalizations.of(context)!.blockedFilters, intFormat(statusProvider.serverStatus!.stats.numBlockedFiltering, Platform.localeName)),
-                                      MapEntry(AppLocalizations.of(context)!.malwarePhishingBlocked, intFormat(statusProvider.serverStatus!.stats.numReplacedSafebrowsing, Platform.localeName)),
-                                      MapEntry(AppLocalizations.of(context)!.blockedAdultWebsites, intFormat(statusProvider.serverStatus!.stats.numReplacedParental, Platform.localeName)),
-                                      MapEntry(AppLocalizations.of(context)!.blockedSafeSearchRow, intFormat(statusProvider.serverStatus!.stats.numReplacedSafesearch, Platform.localeName)),
-                                    ])
-                                      ListTile(dense: true, title: Text(entry.key), trailing: Text(entry.value)),
-                                  ],
-                                ),
-                              ),
-                            ),
                             TopItemsLists(order: appConfigProvider.homeTopItemsOrder),
 
                             const SizedBox(height: 16),
