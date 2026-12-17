@@ -61,46 +61,46 @@ class CombinedHomeChart extends StatelessWidget {
       final data = CombinedChartData(
         totalQueries: CombinedChartItem(
           label: AppLocalizations.of(context)!.dnsQueries, 
-          color: Colors.blue, 
+          color: const Color(0xff67b279), 
           data: statusProvider.serverStatus!.stats.dnsQueries
         ),
         blockedFilters: appConfigProvider.hideZeroValues == true
           ? removeZero(statusProvider.serverStatus!.stats.blockedFiltering) != null
             ? CombinedChartItem(
                 label: AppLocalizations.of(context)!.blockedFilters, 
-                color: Colors.red,
+                color: const Color(0xffe9653a),
                 data: statusProvider.serverStatus!.stats.blockedFiltering
               ) 
             : null
           : CombinedChartItem(
               label: AppLocalizations.of(context)!.blockedFilters, 
-              color: Colors.red,
+              color: const Color(0xffe9653a),
               data: statusProvider.serverStatus!.stats.blockedFiltering
             ) ,
         replacedSafeBrowsing: appConfigProvider.hideZeroValues == true
           ? removeZero(statusProvider.serverStatus!.stats.replacedSafebrowsing) != null
             ? CombinedChartItem(
                 label: AppLocalizations.of(context)!.malwarePhishingBlocked, 
-                color: Colors.green,
+                color: const Color(0xffd58500),
                 data: statusProvider.serverStatus!.stats.replacedSafebrowsing
               ) 
             : null
           : CombinedChartItem(
               label: AppLocalizations.of(context)!.malwarePhishingBlocked, 
-              color: Colors.green,
+              color: const Color(0xffd58500),
               data: statusProvider.serverStatus!.stats.replacedSafebrowsing
             ) ,
         replacedParental: appConfigProvider.hideZeroValues == true
           ?  removeZero(statusProvider.serverStatus!.stats.replacedParental) != null
             ? CombinedChartItem(
                 label: AppLocalizations.of(context)!.blockedAdultWebsites, 
-                color: Colors.orange,
+                color: const Color(0xffa870b2),
                 data: statusProvider.serverStatus!.stats.replacedParental
               ) 
             : null
           : CombinedChartItem(
               label: AppLocalizations.of(context)!.blockedAdultWebsites, 
-              color: Colors.orange,
+              color: const Color(0xffa870b2),
               data: statusProvider.serverStatus!.stats.replacedParental
             ) ,
       );
