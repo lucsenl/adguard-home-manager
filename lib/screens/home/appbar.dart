@@ -6,6 +6,7 @@ import 'package:adguard_home_manager/l10n/app_localizations.dart';
 
 
 import 'package:adguard_home_manager/screens/servers/servers.dart';
+import 'package:adguard_home_manager/screens/home/management_modal/management_modal.dart';
 
 import 'package:adguard_home_manager/functions/desktop_mode.dart';
 import 'package:adguard_home_manager/constants/enums.dart';
@@ -42,7 +43,7 @@ class HomeAppBar extends StatelessWidget {
       }));
     }
 
-    return SliverAppBar.large(
+    return SliverAppBar(
       pinned: true,
       floating: true,
       centerTitle: false,
@@ -122,6 +123,20 @@ class HomeAppBar extends StatelessWidget {
         ],
       ),
       actions: [
+        if (statusProvider.loadStatus == LoadStatus.loaded)
+          IconButton(
+            tooltip: AppLocalizations.of(context)!.manageServer,
+            icon: const Icon(Icons.power_settings_new_rounded),
+            onPressed: () {
+              if (width > 700) {
+                showDialog(context: context, builder: (_) => const ManagementModal(dialog: true));
+              } else {
+                showModalBottomSheet(context: context, isScrollControlled: true,
+                  useRootNavigator: true, backgroundColor: Colors.transparent,
+                  builder: (_) => const ManagementModal(dialog: false));
+              }
+            },
+          ),
         if (!(Platform.isAndroid || Platform.isIOS)) ...[
           IconButton(
             onPressed: () => statusProvider.getServerStatus(), 
