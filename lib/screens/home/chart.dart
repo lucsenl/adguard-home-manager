@@ -57,11 +57,11 @@ class _HomeChartState extends State<HomeChart> {
       padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
       child: Container(
         decoration: BoxDecoration(
-          color: scheme.surface,
+          color: Theme.of(context).cardTheme.color ?? scheme.surface,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: scheme.outlineVariant),
         ),
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(widget.isDesktop ? 16 : 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -101,7 +101,7 @@ class _HomeChartState extends State<HomeChart> {
             Text(
               isEmpty ? '0' : widget.primaryValue,
               style: TextStyle(
-                fontSize: widget.isDesktop ? 28 : 22,
+                fontSize: widget.isDesktop ? 28 : 16,
                 fontWeight: FontWeight.w600,
                 color: scheme.onSurface,
               ),
@@ -111,9 +111,9 @@ class _HomeChartState extends State<HomeChart> {
                 widget.secondaryValue,
                 style: TextStyle(fontSize: 12, color: widget.color),
               ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             SizedBox(
-              height: widget.isDesktop ? 80 : 60,
+              height: 60,
               child: isEmpty
                   ? Center(
                       child: Text(
