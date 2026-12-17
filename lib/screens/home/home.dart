@@ -148,7 +148,7 @@ class _HomeState extends State<Home> {
                                     label: AppLocalizations.of(context)!.dnsQueries, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numDnsQueries, Platform.localeName), 
                                     secondaryValue: "${doubleFormat(statusProvider.serverStatus!.stats.avgProcessingTime*1000, Platform.localeName)} ms",
-                                    color: Colors.blue,
+                                    color: const Color(0xff67b279),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -168,7 +168,7 @@ class _HomeState extends State<Home> {
                                     label: AppLocalizations.of(context)!.blockedFilters, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numBlockedFiltering, Platform.localeName), 
                                     secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numBlockedFiltering/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
-                                    color: Colors.red,
+                                    color: const Color(0xffe9653a),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -187,7 +187,7 @@ class _HomeState extends State<Home> {
                                     label: AppLocalizations.of(context)!.malwarePhishingBlocked, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numReplacedSafebrowsing, Platform.localeName), 
                                     secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numReplacedSafebrowsing/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
-                                    color: Colors.green,
+                                    color: const Color(0xffd58500),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -206,7 +206,7 @@ class _HomeState extends State<Home> {
                                     label: AppLocalizations.of(context)!.blockedAdultWebsites, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numReplacedParental, Platform.localeName), 
                                     secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numReplacedParental/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
-                                    color: Colors.orange,
+                                    color: const Color(0xffa870b2),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
