@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:adguard_home_manager/l10n/app_localizations.dart';
 
 import 'package:adguard_home_manager/providers/app_config_provider.dart';
 
@@ -31,7 +32,7 @@ class StatusBox extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeInOut,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
       width: double.maxFinite,
       height: double.maxFinite,
       decoration: BoxDecoration(
@@ -41,8 +42,8 @@ class StatusBox extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, color: statusColor, size: 24),
-          const SizedBox(width: 10),
+          Icon(icon, color: statusColor, size: 18),
+          const SizedBox(width: 6),
           Expanded(
             child: Text(
               label,
@@ -51,6 +52,7 @@ class StatusBox extends StatelessWidget {
               style: TextStyle(
                 color: scheme.onSurface,
                 fontWeight: FontWeight.w500,
+                fontSize: 12,
               ),
             ),
           ),
@@ -59,7 +61,7 @@ class StatusBox extends StatelessWidget {
             isEnabled ? Icons.check_circle_rounded : Icons.remove_circle_outline_rounded,
             color: statusColor,
             size: 16,
-            semanticLabel: isEnabled ? 'Enabled' : 'Disabled',
+            semanticLabel: isEnabled ? AppLocalizations.of(context)!.enabled : AppLocalizations.of(context)!.disabled,
           ),
         ],
       ),
