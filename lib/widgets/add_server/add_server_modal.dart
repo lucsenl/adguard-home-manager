@@ -246,14 +246,20 @@ class _AddServerModalState extends State<AddServerModal> {
         referenceVersionBeta: MinimumServerVersion.beta
       );
       if (validVersion == false) {
-        showDialog(
-          context: context, 
-          builder: (ctx) => UnsupportedVersionModal(
+        final continueAnyway = await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (dialogContext) => UnsupportedVersionModal(
             serverVersion: status.serverVersion,
-            onClose: () => Navigator.pop(context)
-          )
+            onClose: () => Navigator.pop(dialogContext, false),
+            onContinue: () => Navigator.pop(dialogContext, true),
+          ),
         );
-        return;
+        if (!mounted) return;
+        if (continueAnyway != true) {
+          cancelConnecting();
+          return;
+        }
       }
 
       final serverCreated = await serversProvider.createServer(serverObj);
@@ -322,14 +328,20 @@ class _AddServerModalState extends State<AddServerModal> {
         referenceVersionBeta: MinimumServerVersion.beta
       );
       if (validVersion == false) {
-        showDialog(
-          context: context, 
-          builder: (ctx) => UnsupportedVersionModal(
+        final continueAnyway = await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (dialogContext) => UnsupportedVersionModal(
             serverVersion: version.content,
-            onClose: () => Navigator.pop(context)
-          )
+            onClose: () => Navigator.pop(dialogContext, false),
+            onContinue: () => Navigator.pop(dialogContext, true),
+          ),
         );
-        return;
+        if (!mounted) return;
+        if (continueAnyway != true) {
+          cancelConnecting();
+          return;
+        }
       }
 
       final serverSaved = await serversProvider.editServer(serverObj);
