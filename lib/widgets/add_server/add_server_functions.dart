@@ -5,7 +5,6 @@ import 'package:adguard_home_manager/l10n/app_localizations.dart';
 
 import 'package:adguard_home_manager/models/server.dart';
 import 'package:adguard_home_manager/widgets/add_server/add_server_modal.dart';
-import 'package:adguard_home_manager/widgets/version_warning_modal.dart';
 
 bool checkDataValid({
   required TextEditingController nameController,
@@ -107,13 +106,6 @@ void openServerFormModal({
     pageBuilder: (context, animation, secondaryAnimation) => AddServerModal(
       fullScreen: width <= 700,
       server: server,
-      onUnsupportedVersion: (version) => showDialog(
-        context: context, 
-        builder: (ctx) => VersionWarningModal(
-          version: version 
-        ),
-        barrierDismissible: false
-      ),
     ),
   );
 }
