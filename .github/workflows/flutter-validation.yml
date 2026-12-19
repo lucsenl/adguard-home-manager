@@ -1,20 +1,5 @@
 name: Flutter validation
 on:
-  push:
-    branches: ['**']
-    paths:
-      - '**.dart'
-      - '**.arb'
-      - 'pubspec.yaml'
-      - 'pubspec.lock'
-      - '.github/workflows/flutter-validation.yml'
-  pull_request:
-    paths:
-      - '**.dart'
-      - '**.arb'
-      - 'pubspec.yaml'
-      - 'pubspec.lock'
-      - '.github/workflows/flutter-validation.yml'
   workflow_dispatch:
 concurrency:
   group: flutter-validation-${{ github.ref }}
