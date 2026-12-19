@@ -336,8 +336,8 @@ class _AddServerModalState extends State<AddServerModal> {
           barrierDismissible: false,
           builder: (dialogContext) => UnsupportedVersionModal(
             serverVersion: version.content,
-            onClose: () => Navigator.pop(dialogContext, false),
-            onContinue: () => Navigator.pop(dialogContext, true),
+            onClose: () {},
+            onContinue: () {},
           ),
         );
         if (!mounted) return;
