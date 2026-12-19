@@ -55,7 +55,7 @@ class UnsupportedVersionModal extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             AppLocalizations.of(context)!.minimumRequiredVersion(
-              serverVersion.contains("b")
+              RegExp(r"-b\\.\\d+").hasMatch(serverVersion)
                 ? MinimumServerVersion.beta
                 : MinimumServerVersion.stable
             ),
@@ -67,11 +67,17 @@ class UnsupportedVersionModal extends StatelessWidget {
       ),
       actions: [
         TextButton(
-          onPressed: onClose,
+          onPressed: () {
+            Navigator.pop(context, false);
+            onClose();
+          },
           child: Text(AppLocalizations.of(context)!.cancel),
         ),
         FilledButton(
-          onPressed: onContinue,
+          onPressed: () {
+            Navigator.pop(context, true);
+            onContinue();
+          },
           child: Text(AppLocalizations.of(context)!.continueAnyway),
         ),
       ],
