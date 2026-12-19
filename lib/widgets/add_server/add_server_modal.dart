@@ -250,10 +250,12 @@ class _AddServerModalState extends State<AddServerModal> {
       }
 
       // If everything is successful
+      // Select the newly added server so Layout switches to the connected app.
+      serversProvider.setApiClient2(apiClient2);
+      serversProvider.setSelectedServer(serverObj);
       statusProvider.setServerStatusData(
         data: status
       );
-      serversProvider.setApiClient2(apiClient2);
       statusProvider.setServerStatusLoad(LoadStatus.loaded);
       Navigator.pop(context);
     }
