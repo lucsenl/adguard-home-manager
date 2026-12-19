@@ -6,15 +6,12 @@ import 'package:uuid/uuid.dart';
 import 'package:adguard_home_manager/l10n/app_localizations.dart';
 
 
-import 'package:adguard_home_manager/widgets/add_server/unsupported_version_modal.dart';
 import 'package:adguard_home_manager/widgets/add_server/form_text_field.dart';
 import 'package:adguard_home_manager/widgets/section_label.dart';
 import 'package:adguard_home_manager/widgets/custom_switch_list_tile.dart';
 import 'package:adguard_home_manager/widgets/add_server/add_server_functions.dart';
 
-import 'package:adguard_home_manager/config/minimum_server_version.dart';
 import 'package:adguard_home_manager/models/server_status.dart';
-import 'package:adguard_home_manager/functions/compare_versions.dart';
 import 'package:adguard_home_manager/services/auth.dart';
 import 'package:adguard_home_manager/services/glinet_auth.dart';
 import 'package:adguard_home_manager/providers/app_config_provider.dart';
@@ -36,13 +33,11 @@ enum LoginMethod { standard, homeAssistant, glinet }
 class AddServerModal extends StatefulWidget {
   final Server? server;
   final bool fullScreen;
-  final void Function(String version) onUnsupportedVersion;
 
   const AddServerModal({
     super.key,
     this.server,
     required this.fullScreen,
-    required this.onUnsupportedVersion
   });
 
   @override
@@ -239,32 +234,6 @@ class _AddServerModalState extends State<AddServerModal> {
 
       final status = serverStatus.content as ServerStatus;
 
-      // Check if ths server version is compatible
-      final validVersion = serverVersionIsAhead(
-        currentVersion: status.serverVersion, 
-        referenceVersion: MinimumServerVersion.stable,
-        referenceVersionBeta: MinimumServerVersion.beta
-      );
-      if (validVersion == false) {
-        final continueAnyway = await showDialog<bool>(
-          context: context,
-          barrierDismissible: false,
-          builder: (dialogContext) => UnsupportedVersionModal(
-            serverVersion: status.serverVersion,
-            onClose: () {},
-            onContinue: () {},
-          ),
-        );
-        if (!mounted) return;
-        if (continueAnyway != true) {
-          statusProvider.setServerStatusLoad(
-            statusProvider.serverStatus != null ? LoadStatus.loaded : LoadStatus.error,
-          );
-          cancelConnecting();
-          return;
-        }
-      }
-
       final serverCreated = await serversProvider.createServer(serverObj);
 
       if (!context.mounted) return;
@@ -286,13 +255,7 @@ class _AddServerModalState extends State<AddServerModal> {
       );
       serversProvider.setApiClient2(apiClient2);
       statusProvider.setServerStatusLoad(LoadStatus.loaded);
-      if (status.serverVersion.contains('a') || status.serverVersion.contains('b')) {
-        Navigator.pop(context);
-        widget.onUnsupportedVersion(status.serverVersion);
-      }
-      else {
-        Navigator.pop(context);
-      }
+      Navigator.pop(context);
     }
 
     void edit() async {
@@ -317,36 +280,6 @@ class _AddServerModalState extends State<AddServerModal> {
       
       _applyBasicAuth(serverObj);
 
-      final ApiClientV2 apiClient2 = ApiClientV2(server: serverObj);
-      final version = await apiClient2.getServerVersion();
-      if (version.successful == false) {
-        if (mounted) setState(() => isConnecting = false);
-        return;
-      }
-
-      // Check if ths server version is compatible
-      final validVersion = serverVersionIsAhead(
-        currentVersion: version.content, 
-        referenceVersion: MinimumServerVersion.stable,
-        referenceVersionBeta: MinimumServerVersion.beta
-      );
-      if (validVersion == false) {
-        final continueAnyway = await showDialog<bool>(
-          context: context,
-          barrierDismissible: false,
-          builder: (dialogContext) => UnsupportedVersionModal(
-            serverVersion: version.content,
-            onClose: () {},
-            onContinue: () {},
-          ),
-        );
-        if (!mounted) return;
-        if (continueAnyway != true) {
-          cancelConnecting();
-          return;
-        }
-      }
-
       final serverSaved = await serversProvider.editServer(serverObj);
 
       if (!mounted) return;
@@ -370,16 +303,7 @@ class _AddServerModalState extends State<AddServerModal> {
       }
 
       // If everything is successful
-      if (
-        version.successful == true && 
-        (version.content.contains('a') || version.content.contains('b'))  // alpha or beta
-      ) {
-        Navigator.pop(context);
-        widget.onUnsupportedVersion(version.content);
-      }
-      else {
-        Navigator.pop(context);
-      }      
+      Navigator.pop(context);      
     }
 
     Widget actions() {
