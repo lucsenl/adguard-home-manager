@@ -3,6 +3,9 @@ on:
   push:
     branches: [feature/adguard-home-v1-visual]
   workflow_dispatch:
+concurrency:
+  group: flutter-validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
