@@ -681,8 +681,8 @@
     "enableDisableResult": "启用或禁用结果",
     "selectedListsEnabledDisabledSuccessfully": "所有选定列表已成功启用或禁用",
     "sslWarning": "如果您正在使用带有自签名证书的 HTTPS 连接，请确保在设置 > 高级设置中启用 '不检查 SSL 证书' ",
-    "unsupportedServerVersion": "不支持的服务器版本",
-    "unsupportedServerVersionMessage": "您的 AdGuard Home 服务器版本过旧，不受 AdGuard Home Manager 支持 您需要将 AdGuard Home 服务器升级到更新的版本才能使用此应用程序 ",
+    "unsupportedServerVersion": "版本兼容性警告",
+    "unsupportedServerVersionMessage": "应用无法完全确认此自定义或旧版服务器构建的兼容性。连接已成功，但部分功能可能无法正常工作。您仍可选择继续。",
     "yourVersion": "您的版本：{version}",
     "minimumRequiredVersion": "最低要求版本：{version}",
     "topUpstreams": "主要上游",
@@ -789,5 +789,6 @@
     "clientDisallowedSuccessfully": "客户端成功禁止",
     "changesNotSaved": "更改无法保存",
     "allowingClient": "正在允许客户端...",
-    "disallowingClient": "正在禁止客户端..."
+    "disallowingClient": "正在禁止客户端...",
+    "continueAnyway": "仍然继续"
 }
