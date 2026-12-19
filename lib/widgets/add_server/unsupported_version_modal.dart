@@ -55,7 +55,7 @@ class UnsupportedVersionModal extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             AppLocalizations.of(context)!.minimumRequiredVersion(
-              RegExp(r"-b\\.\\d+").hasMatch(serverVersion)
+              RegExp(r'-b\.\d+').hasMatch(serverVersion)
                 ? MinimumServerVersion.beta
                 : MinimumServerVersion.stable
             ),
