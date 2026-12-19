@@ -653,5 +653,8 @@
     "queries": "Zapytania",
     "adultSites": "Strony dla dorosłych",
     "quickFilters": "Szybkie filtry",
-    "searchDomainInternet": "Wyszukaj domenę w Internecie"
+    "searchDomainInternet": "Wyszukaj domenę w Internecie",
+    "minimumRequiredVersion": "Minimalna wymagana wersja: {version}",
+    "yourVersion": "Twoja wersja: {version}",
+    "continueAnyway": "Kontynuuj mimo to"
 }
