@@ -251,12 +251,15 @@ class _AddServerModalState extends State<AddServerModal> {
           barrierDismissible: false,
           builder: (dialogContext) => UnsupportedVersionModal(
             serverVersion: status.serverVersion,
-            onClose: () => Navigator.pop(dialogContext, false),
-            onContinue: () => Navigator.pop(dialogContext, true),
+            onClose: () {},
+            onContinue: () {},
           ),
         );
         if (!mounted) return;
         if (continueAnyway != true) {
+          statusProvider.setServerStatusLoad(
+            statusProvider.serverStatus != null ? LoadStatus.loaded : LoadStatus.error,
+          );
           cancelConnecting();
           return;
         }
