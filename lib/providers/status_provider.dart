@@ -266,7 +266,8 @@ class StatusProvider with ChangeNotifier {
             serverVersion: status.serverVersion, 
             onClose: () {
               _serversProvider!.setSelectedServer(null);
-            }
+            },
+            onContinue: () {},
           )
         );
       }
