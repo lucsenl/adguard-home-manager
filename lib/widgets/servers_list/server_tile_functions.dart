@@ -102,16 +102,22 @@ void connectToServer({
       );
       if (validVersion == false) {
         process.close();
-        showDialog(
-          context: globalNavigatorKey.currentContext!, 
-          builder: (ctx) => UnsupportedVersionModal(
-            serverVersion: status.serverVersion, 
-            onClose: () {
-              serversProvider.setSelectedServer(null);
-            }
-          )
+        final continueAnyway = await showDialog<bool>(
+          context: globalNavigatorKey.currentContext!,
+          barrierDismissible: false,
+          builder: (dialogContext) => UnsupportedVersionModal(
+            serverVersion: status.serverVersion,
+            onClose: () {},
+            onContinue: () {},
+          ),
         );
-        return;
+        if (!context.mounted) return;
+        if (continueAnyway != true) {
+          statusProvider.setServerStatusLoad(
+            statusProvider.serverStatus != null ? LoadStatus.loaded : LoadStatus.error,
+          );
+          return;
+        }
       }
       
       serversProvider.setSelectedServer(server);
