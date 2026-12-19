@@ -90,7 +90,7 @@ class _HomeState extends State<Home> {
                 child: Builder(
                   builder: (context) => RefreshIndicator(
                     color: Theme.of(context).colorScheme.primary,
-                    displacement: 110,
+                    displacement: 48,
                     onRefresh: () async {
                       final result = await statusProvider.getServerStatus();
                       if (mounted && result == false) {
@@ -129,26 +129,33 @@ class _HomeState extends State<Home> {
                         ),
                         if (statusProvider.loadStatus == LoadStatus.loaded) SliverList.list(
                           children: [
-                            ServerStatusWidget(serverStatus: statusProvider.serverStatus!),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              child: Divider(
-                                thickness: 1,
-                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
+                              padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                              child: Card(
+                                margin: EdgeInsets.zero,
+                                child: ExpansionTile(
+                                  dense: true,
+                                  shape: const Border(),
+                                  collapsedShape: const Border(),
+                                  title: Text(AppLocalizations.of(context)!.serverStatus),
+                                  leading: Icon(statusProvider.serverStatus!.generalEnabled
+                                    ? Icons.gpp_good_rounded : Icons.gpp_bad_rounded),
+                                  children: [
+                                    ServerStatusWidget(serverStatus: statusProvider.serverStatus!),
+                                  ],
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 16),
-                                  
                             if (appConfigProvider.combinedChartHome == false) Wrap(
                               children: [
                                 FractionallySizedBox(
-                                  widthFactor: width > 700 ? 0.5 : 1,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.dnsQueries, 
                                     label: AppLocalizations.of(context)!.dnsQueries, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numDnsQueries, Platform.localeName), 
                                     secondaryValue: "${doubleFormat(statusProvider.serverStatus!.stats.avgProcessingTime*1000, Platform.localeName)} ms",
-                                    color: Colors.blue,
+                                    color: Theme.of(context).brightness == Brightness.dark ? const Color(0xffa4a4a4) : const Color(0xff5b5b5b),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -158,17 +165,17 @@ class _HomeState extends State<Home> {
                                       logsProvider.filterLogs();
                                       appConfigProvider.setSelectedScreen(2);
                                     },
-                                    isDesktop: width > 700,
+                                    isDesktop: width >= 768,
                                   ),
                                 ),
                                 FractionallySizedBox(
-                                  widthFactor: width > 700 ? 0.5 : 1,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.blockedFiltering, 
                                     label: AppLocalizations.of(context)!.blockedFilters, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numBlockedFiltering, Platform.localeName), 
                                     secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numBlockedFiltering/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
-                                    color: Colors.red,
+                                    color: Theme.of(context).brightness == Brightness.dark ? const Color(0xfff67247) : const Color(0xffe9653a),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -177,17 +184,17 @@ class _HomeState extends State<Home> {
                                       );
                                       appConfigProvider.setSelectedScreen(2);
                                     },
-                                    isDesktop: width > 700,
+                                    isDesktop: width >= 768,
                                   ),
                                 ),
                                 FractionallySizedBox(
-                                  widthFactor: width > 700 ? 0.5 : 1,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.replacedSafebrowsing, 
                                     label: AppLocalizations.of(context)!.malwarePhishingBlocked, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numReplacedSafebrowsing, Platform.localeName), 
                                     secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numReplacedSafebrowsing/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
-                                    color: Colors.green,
+                                    color: const Color(0xffd58500),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -196,17 +203,17 @@ class _HomeState extends State<Home> {
                                       );
                                       appConfigProvider.setSelectedScreen(2);
                                     },
-                                    isDesktop: width > 700,
+                                    isDesktop: width >= 768,
                                   ),
                                 ),
                                 FractionallySizedBox(
-                                  widthFactor: width > 700 ? 0.5 : 1,
+                                  widthFactor: width >= 1024 ? 0.25 : width < 320 ? 1 : 0.5,
                                   child: HomeChart(
                                     data: statusProvider.serverStatus!.stats.replacedParental, 
                                     label: AppLocalizations.of(context)!.blockedAdultWebsites, 
                                     primaryValue: intFormat(statusProvider.serverStatus!.stats.numReplacedParental, Platform.localeName), 
                                     secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numReplacedParental/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
-                                    color: Colors.orange,
+                                    color: const Color(0xffa870b2),
                                     hoursInterval: statusProvider.serverStatus!.stats.timeUnits == "days" ? 24 : 1,
                                     onTapTitle: () {
                                       logsProvider.setSelectedResultStatus(
@@ -216,7 +223,7 @@ class _HomeState extends State<Home> {
                                       logsProvider.filterLogs();
                                       appConfigProvider.setSelectedScreen(2);
                                     },
-                                    isDesktop: width > 700,
+                                    isDesktop: width >= 768,
                                   ),
                                 ),             
                               ],

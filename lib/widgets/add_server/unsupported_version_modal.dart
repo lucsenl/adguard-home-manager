@@ -7,11 +7,13 @@ import 'package:adguard_home_manager/config/minimum_server_version.dart';
 class UnsupportedVersionModal extends StatelessWidget {
   final String serverVersion;
   final void Function() onClose;
+  final void Function() onContinue;
 
   const UnsupportedVersionModal({
     super.key,
     required this.serverVersion,
     required this.onClose,
+    required this.onContinue,
   });
 
   @override
@@ -53,7 +55,7 @@ class UnsupportedVersionModal extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             AppLocalizations.of(context)!.minimumRequiredVersion(
-              serverVersion.contains("b")
+              RegExp(r'-b\.\d+').hasMatch(serverVersion)
                 ? MinimumServerVersion.beta
                 : MinimumServerVersion.stable
             ),
@@ -66,10 +68,17 @@ class UnsupportedVersionModal extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pop(context, false);
             onClose();
-          }, 
-          child: Text(AppLocalizations.of(context)!.close)
+          },
+          child: Text(AppLocalizations.of(context)!.cancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            Navigator.pop(context, true);
+            onContinue();
+          },
+          child: Text(AppLocalizations.of(context)!.continueAnyway),
         ),
       ],
     );

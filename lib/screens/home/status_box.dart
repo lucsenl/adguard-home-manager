@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:adguard_home_manager/l10n/app_localizations.dart';
 
 import 'package:adguard_home_manager/providers/app_config_provider.dart';
 
+/// Compact status card inspired by AdGuard Home 1.0's bordered surfaces.
 class StatusBox extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -12,49 +14,55 @@ class StatusBox extends StatelessWidget {
     super.key,
     required this.icon,
     required this.label,
-    required this.isEnabled
+    required this.isEnabled,
   });
 
   @override
   Widget build(BuildContext context) {
     final appConfigProvider = Provider.of<AppConfigProvider>(context);
+    final scheme = Theme.of(context).colorScheme;
+    final activeColor = appConfigProvider.useThemeColorForStatus
+        ? scheme.primary
+        : const Color(0xff67b279);
+    final inactiveColor = appConfigProvider.useThemeColorForStatus
+        ? scheme.onSurfaceVariant
+        : const Color(0xffe9653a);
+    final statusColor = isEnabled ? activeColor : inactiveColor;
 
     return AnimatedContainer(
-      padding: const EdgeInsets.all(12),
-      width: double.maxFinite,
-      height: double.maxFinite,
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeInOut,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      width: double.maxFinite,
+      height: double.maxFinite,
       decoration: BoxDecoration(
-        color: isEnabled == true 
-          ? appConfigProvider.useThemeColorForStatus == true
-            ? Theme.of(context).colorScheme.primary
-            : Colors.green
-          : appConfigProvider.useThemeColorForStatus == true
-            ? Colors.grey
-            : Colors.red,
-        borderRadius: BorderRadius.circular(16)
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: scheme.outlineVariant),
       ),
       child: Row(
         children: [
-          Icon(
-            icon,
-            color: appConfigProvider.useThemeColorForStatus == true
-              ? Theme.of(context).colorScheme.primary.computeLuminance() > 0.5 ? Colors.black : Colors.white
-              : Colors.grey.computeLuminance() > 0.5 ? Colors.black : Colors.white,
-          ),
-          const SizedBox(width: 12),
-          Flexible(
+          Icon(icon, color: statusColor, size: 18),
+          const SizedBox(width: 6),
+          Expanded(
             child: Text(
               label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: appConfigProvider.useThemeColorForStatus == true
-                  ? Theme.of(context).colorScheme.primary.computeLuminance() > 0.5 ? Colors.black : Colors.white
-                  : Colors.grey.computeLuminance() > 0.5 ? Colors.black : Colors.white,
-                fontWeight: FontWeight.w500
+                color: scheme.onSurface,
+                fontWeight: FontWeight.w500,
+                fontSize: 12,
               ),
             ),
-          )
+          ),
+          const SizedBox(width: 4),
+          Icon(
+            isEnabled ? Icons.check_circle_rounded : Icons.remove_circle_outline_rounded,
+            color: statusColor,
+            size: 16,
+            semanticLabel: isEnabled ? AppLocalizations.of(context)!.enabled : AppLocalizations.of(context)!.disabled,
+          ),
         ],
       ),
     );

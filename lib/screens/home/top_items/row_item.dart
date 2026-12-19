@@ -54,8 +54,8 @@ class RowItem extends StatelessWidget {
         onTap: onTapEntry,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 8
+            horizontal: 12,
+            vertical: 6
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -64,9 +64,9 @@ class RowItem extends StatelessWidget {
                 child: Row(
                   children: [
                     if (showColor == true) Container(
-                      margin: const EdgeInsets.only(right: 16),
-                      width: 12,
-                      height: 12,
+                      margin: const EdgeInsets.only(right: 8),
+                      width: 8,
+                      height: 8,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(30),
                         color: chartColor
@@ -80,7 +80,7 @@ class RowItem extends StatelessWidget {
                             domain,
                             overflow: TextOverflow.ellipsis,
                             style:  TextStyle(
-                              fontSize: 16,
+                              fontSize: 14,
                               color: Theme.of(context).colorScheme.onSurface
                             ),
                           ),
@@ -90,7 +90,7 @@ class RowItem extends StatelessWidget {
                               name,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 12,
                                 color: Theme.of(context).colorScheme.onSurfaceVariant
                               ),
                             ),
@@ -134,8 +134,8 @@ class OthersRowItem extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 8
+        horizontal: 12,
+        vertical: 6
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -144,7 +144,7 @@ class OthersRowItem extends StatelessWidget {
             child: Row(
               children: [
                 if (showColor == true) Container(
-                  margin: const EdgeInsets.only(right: 16),
+                  margin: const EdgeInsets.only(right: 8),
                   width: 12,
                   height: 12,
                   decoration: BoxDecoration(
@@ -160,7 +160,7 @@ class OthersRowItem extends StatelessWidget {
                         AppLocalizations.of(context)!.others,
                         overflow: TextOverflow.ellipsis,
                         style:  TextStyle(
-                          fontSize: 16,
+                          fontSize: 14,
                           color: Theme.of(context).colorScheme.onSurface
                         ),
                       ),

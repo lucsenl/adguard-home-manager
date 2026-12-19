@@ -61,46 +61,46 @@ class CombinedHomeChart extends StatelessWidget {
       final data = CombinedChartData(
         totalQueries: CombinedChartItem(
           label: AppLocalizations.of(context)!.dnsQueries, 
-          color: Colors.blue, 
+          color: Theme.of(context).brightness == Brightness.dark ? const Color(0xffa4a4a4) : const Color(0xff5b5b5b), 
           data: statusProvider.serverStatus!.stats.dnsQueries
         ),
         blockedFilters: appConfigProvider.hideZeroValues == true
           ? removeZero(statusProvider.serverStatus!.stats.blockedFiltering) != null
             ? CombinedChartItem(
                 label: AppLocalizations.of(context)!.blockedFilters, 
-                color: Colors.red,
+                color: const Color(0xffe9653a),
                 data: statusProvider.serverStatus!.stats.blockedFiltering
               ) 
             : null
           : CombinedChartItem(
               label: AppLocalizations.of(context)!.blockedFilters, 
-              color: Colors.red,
+              color: const Color(0xffe9653a),
               data: statusProvider.serverStatus!.stats.blockedFiltering
             ) ,
         replacedSafeBrowsing: appConfigProvider.hideZeroValues == true
           ? removeZero(statusProvider.serverStatus!.stats.replacedSafebrowsing) != null
             ? CombinedChartItem(
                 label: AppLocalizations.of(context)!.malwarePhishingBlocked, 
-                color: Colors.green,
+                color: const Color(0xffd58500),
                 data: statusProvider.serverStatus!.stats.replacedSafebrowsing
               ) 
             : null
           : CombinedChartItem(
               label: AppLocalizations.of(context)!.malwarePhishingBlocked, 
-              color: Colors.green,
+              color: const Color(0xffd58500),
               data: statusProvider.serverStatus!.stats.replacedSafebrowsing
             ) ,
         replacedParental: appConfigProvider.hideZeroValues == true
           ?  removeZero(statusProvider.serverStatus!.stats.replacedParental) != null
             ? CombinedChartItem(
                 label: AppLocalizations.of(context)!.blockedAdultWebsites, 
-                color: Colors.orange,
+                color: const Color(0xffa870b2),
                 data: statusProvider.serverStatus!.stats.replacedParental
               ) 
             : null
           : CombinedChartItem(
               label: AppLocalizations.of(context)!.blockedAdultWebsites, 
-              color: Colors.orange,
+              color: const Color(0xffa870b2),
               data: statusProvider.serverStatus!.stats.replacedParental
             ) ,
       );
@@ -120,18 +120,18 @@ class CombinedHomeChart extends StatelessWidget {
             Text(
               AppLocalizations.of(context)!.statistics,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: Theme.of(context).colorScheme.onSurface
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
                   flex: 3,
                   child: SizedBox(
-                    height: 300,
+                    height: 180,
                     width: double.maxFinite,
                     child: CustomCombinedLineChart(
                       inputData: data,
@@ -145,7 +145,7 @@ class CombinedHomeChart extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: SizedBox(
-                    height: 300,
+                    height: 180,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -155,21 +155,21 @@ class CombinedHomeChart extends StatelessWidget {
                           primaryValue: intFormat(statusProvider.serverStatus!.stats.numDnsQueries, Platform.localeName), 
                           secondaryValue: "${doubleFormat(statusProvider.serverStatus!.stats.avgProcessingTime*1000, Platform.localeName)} ms",
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 8),
                         if (data.blockedFilters != null) _Legend(
                           label: data.blockedFilters!.label, 
                           color: data.blockedFilters!.color, 
                           primaryValue: intFormat(statusProvider.serverStatus!.stats.numBlockedFiltering, Platform.localeName), 
                           secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numBlockedFiltering/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 8),
                         if (data.replacedSafeBrowsing != null) _Legend(
                           label: data.replacedSafeBrowsing!.label, 
                           color: data.replacedSafeBrowsing!.color, 
                           primaryValue: intFormat(statusProvider.serverStatus!.stats.numReplacedSafebrowsing, Platform.localeName), 
                           secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numReplacedSafebrowsing/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 8),
                         if (data.replacedParental != null) _Legend(
                           label: data.replacedParental!.label, 
                           color: data.replacedParental!.color, 
@@ -186,7 +186,7 @@ class CombinedHomeChart extends StatelessWidget {
               thickness: 1,
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
             ),
-            const SizedBox(height: 16)
+            const SizedBox(height: 8)
           ],
         );
       }
@@ -198,14 +198,14 @@ class CombinedHomeChart extends StatelessWidget {
                 Text(
                   AppLocalizations.of(context)!.statistics,
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: Theme.of(context).colorScheme.onSurface
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 SizedBox(
-                  height: 300,
+                  height: 180,
                   width: double.maxFinite,
                   child: CustomCombinedLineChart(
                     inputData: data,
@@ -214,42 +214,42 @@ class CombinedHomeChart extends StatelessWidget {
                     daysInterval: hoursInterval == 24,
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 _Legend(
                   label: data.totalQueries.label, 
                   color: data.totalQueries.color, 
                   primaryValue: intFormat(statusProvider.serverStatus!.stats.numDnsQueries, Platform.localeName), 
                   secondaryValue: "${doubleFormat(statusProvider.serverStatus!.stats.avgProcessingTime*1000, Platform.localeName)} ms",
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 if (data.blockedFilters != null) _Legend(
                   label: data.blockedFilters!.label, 
                   color: data.blockedFilters!.color, 
                   primaryValue: intFormat(statusProvider.serverStatus!.stats.numBlockedFiltering, Platform.localeName), 
                   secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numBlockedFiltering/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 if (data.replacedSafeBrowsing != null) _Legend(
                   label: data.replacedSafeBrowsing!.label, 
                   color: data.replacedSafeBrowsing!.color, 
                   primaryValue: intFormat(statusProvider.serverStatus!.stats.numReplacedSafebrowsing, Platform.localeName), 
                   secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numReplacedSafebrowsing/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 if (data.replacedParental != null) _Legend(
                   label: data.replacedParental!.label, 
                   color: data.replacedParental!.color, 
                   primaryValue: intFormat(statusProvider.serverStatus!.stats.numReplacedParental, Platform.localeName), 
                   secondaryValue: "${statusProvider.serverStatus!.stats.numDnsQueries > 0 ? doubleFormat((statusProvider.serverStatus!.stats.numReplacedParental/statusProvider.serverStatus!.stats.numDnsQueries)*100, Platform.localeName) : 0}%",
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
               ],
             ),
             Divider(
               thickness: 1,
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
             ),
-            const SizedBox(height: 16)
+            const SizedBox(height: 8)
           ],
         );
       }
@@ -284,7 +284,7 @@ class _Legend extends StatelessWidget {
             label, 
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
               color: color
             ),
@@ -297,7 +297,7 @@ class _Legend extends StatelessWidget {
               primaryValue,
               style: TextStyle(
                 color: color,
-                fontSize: 16,
+                fontSize: 14,
                 fontWeight: FontWeight.w500
               ),
             ),

@@ -685,8 +685,8 @@
     "enableDisableResult": "Ergebnis der Aktivierung/Deaktivierung",
     "selectedListsEnabledDisabledSuccessfully": "Alle ausgewählten Listen wurden erfolgreich aktiviert oder deaktiviert",
     "sslWarning": "Wenn du eine HTTPS-Verbindung mit einem selbstsignierten Zertifikat verwendest, aktiviere \"SSL-Zertifikat nicht prüfen\" unter Einstellungen > Erweiterte Einstellungen.",
-    "unsupportedServerVersion": "Nicht unterstützte Serverversion",
-    "unsupportedServerVersionMessage": "Deine AdGuard Home Serverversion ist zu alt und wird von AdGuard Home Manager nicht unterstützt. Du musst deinen AdGuard Home Server auf eine neuere Version aktualisieren, um diese App zu verwenden.",
+    "unsupportedServerVersion": "Warnung zur Versionskompatibilität",
+    "unsupportedServerVersionMessage": "Die Kompatibilität dieses angepassten oder älteren Server-Builds konnte nicht vollständig überprüft werden. Die Verbindung war erfolgreich, aber einige Funktionen funktionieren möglicherweise nicht. Du kannst trotzdem fortfahren.",
     "yourVersion": "Deine Version: {version}",
     "minimumRequiredVersion": "Mindestens erforderliche Version: {version}",
     "topUpstreams": "Top-Upstreams",
@@ -819,5 +819,6 @@
     "enablingDnsRewriteRule": "DNS-Umschreibungsregeln werden aktiviert...",
     "disablingDnsRewriteRule": "DNS-Umschreibungsregeln werden deaktiviert...",
     "selectIdToFilter": "ID zum Filtern auswählen",
-    "clientIds": "Client-IDs"
+    "clientIds": "Client-IDs",
+    "continueAnyway": "Trotzdem fortfahren"
 }

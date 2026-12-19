@@ -685,8 +685,8 @@
     "enableDisableResult": "Enable or disable result",
     "selectedListsEnabledDisabledSuccessfully": "All selected lists have been enabled or disabled successfully",
     "sslWarning": "If you are using an HTTPS connection with a self signed certificate, make sure to enable \"Don't check SSL certificate\" at Settings > Advanced settings.",
-    "unsupportedServerVersion": "Unsupported server version",
-    "unsupportedServerVersionMessage": "Your AdGuard Home server version is too old and is not supported by AdGuard Home Manager. You will need to upgrade your AdGuard Home server to a newer version to use this application.",
+    "unsupportedServerVersion": "Version compatibility warning",
+    "unsupportedServerVersionMessage": "The app could not verify that this custom or older server build is fully compatible. The connection succeeded, but some features may not work. You can still continue.",
     "yourVersion": "Your version: {version}",
     "minimumRequiredVersion": "Minimum required version: {version}",
     "topUpstreams": "Top upstreams",
@@ -833,5 +833,6 @@
     "glinetDetectedMessage": "AdGuard on this router uses the GL.iNet admin login. Switch the login method to GL.iNet and leave the port empty.",
     "useGlinetLogin": "Use GL.iNet login",
     "glinetNotFound": "No GL.iNet login at this address. Use the router's admin address and leave the port empty.",
-    "glinetSessionRejected": "The router accepted the password, but AdGuard rejected the session."
+    "glinetSessionRejected": "The router accepted the password, but AdGuard rejected the session.",
+    "continueAnyway": "Continue anyway"
 }

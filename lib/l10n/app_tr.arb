@@ -685,8 +685,8 @@
     "enableDisableResult": "Durum değişikliği sonucu",
     "selectedListsEnabledDisabledSuccessfully": "Seçilen tüm listelerin durumu güncellendi",
     "sslWarning": "Kendinden imzalı sertifikayla HTTPS bağlantısı kullanıyorsanız Ayarlar > Gelişmiş ayarlar altından \"SSL sertifikasını kontrol etme\" seçeneğini açmayı unutmayın.",
-    "unsupportedServerVersion": "Desteklenmeyen sunucu sürümü",
-    "unsupportedServerVersionMessage": "AdGuard Home sunucunuzun sürümü çok eski olduğu için AdGuard Home Manager tarafından desteklenmiyor. Uygulamayı kullanabilmek için sunucunuzu daha yeni bir sürüme yükseltmeniz gerekiyor.",
+    "unsupportedServerVersion": "Sürüm uyumluluğu uyarısı",
+    "unsupportedServerVersionMessage": "Bu özel veya eski sunucu derlemesinin uyumluluğu tam olarak doğrulanamadı. Bağlantı başarılı oldu ancak bazı özellikler çalışmayabilir. Yine de devam edebilirsiniz.",
     "yourVersion": "Sizin sürümünüz: {version}",
     "minimumRequiredVersion": "Gereken en düşük sürüm: {version}",
     "topUpstreams": "Öne çıkan üst DNS'ler",
@@ -819,5 +819,6 @@
     "enablingDnsRewriteRule": "DNS yeniden yazma kuralları etkinleştiriliyor...",
     "disablingDnsRewriteRule": "DNS yeniden yazma kuralları devre dışı bırakılıyor...",
     "selectIdToFilter": "Filtrelemek için bir kimlik seçin",
-    "clientIds": "İstemci kimlikleri"
+    "clientIds": "İstemci kimlikleri",
+    "continueAnyway": "Yine de devam et"
 }

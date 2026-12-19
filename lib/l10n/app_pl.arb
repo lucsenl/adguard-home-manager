@@ -653,5 +653,10 @@
     "queries": "Zapytania",
     "adultSites": "Strony dla dorosłych",
     "quickFilters": "Szybkie filtry",
-    "searchDomainInternet": "Wyszukaj domenę w Internecie"
+    "searchDomainInternet": "Wyszukaj domenę w Internecie",
+    "unsupportedServerVersion": "Ostrzeżenie o zgodności wersji",
+    "unsupportedServerVersionMessage": "Nie udało się w pełni sprawdzić zgodności tej niestandardowej lub starszej wersji serwera. Połączenie powiodło się, ale niektóre funkcje mogą nie działać. Możesz mimo to kontynuować.",
+    "minimumRequiredVersion": "Minimalna wymagana wersja: {version}",
+    "yourVersion": "Twoja wersja: {version}",
+    "continueAnyway": "Kontynuuj mimo to"
 }

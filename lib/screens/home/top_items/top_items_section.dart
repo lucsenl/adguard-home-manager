@@ -97,8 +97,11 @@ class TopItemsSection extends StatelessWidget {
       ? mapData.reduce((a, b) => a + b) 
       : 0;
 
-    return SizedBox(
-      child: Column(
+    return Card(
+      margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
         children: [
           if (data.isEmpty) _NoData(label: label),
           if (data.isNotEmpty && width > 700) Padding(
@@ -133,7 +136,7 @@ class TopItemsSection extends StatelessWidget {
                         child: Text(
                           label,
                           style: const TextStyle(
-                            fontSize: 18,
+                            fontSize: 14,
                             fontWeight: FontWeight.w500
                           ),
                         ),
@@ -163,18 +166,18 @@ class TopItemsSection extends StatelessWidget {
               label,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: Theme.of(context).colorScheme.onSurface
               ),
             ),
             const SizedBox(height: 8),
-            if (withChart == true) Padding(
-              padding: const EdgeInsets.all(16),
+            if (withChart == true && total > 0) Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: SizedBox(
-                  height: 20,
+                  height: 8,
                   child: LayoutBuilder(
                     builder: (context, constraints) => Row(
                       children: lineChartData.asMap().entries.map((e) => Tooltip(
@@ -269,6 +272,7 @@ class TopItemsSection extends StatelessWidget {
           ]
         ],
       ),
+      ),
     );
   }
 }
@@ -328,16 +332,16 @@ class _NoData extends StatelessWidget {
           label,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 14,
             fontWeight: FontWeight.w500,
             color: Theme.of(context).colorScheme.onSurface
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 8),
         Text(
           AppLocalizations.of(context)!.noDataThisSection,
           style: TextStyle(
-            fontSize: 16,
+            fontSize: 12,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),

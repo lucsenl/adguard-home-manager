@@ -683,8 +683,8 @@
     "enableDisableResult": "Resultado de activar o desactivar",
     "selectedListsEnabledDisabledSuccessfully": "Todas las listas seleccionadas se han activado o desactivado correctamente.",
     "sslWarning": "Si estás usando una conexión HTTPS con un certificado autofirmado, asegúrate de activar \"No comprobar el certificado SSL\" en Ajustes > Ajustes avanzados.",
-    "unsupportedServerVersion": "Versión del servidor no soportada",
-    "unsupportedServerVersionMessage": "La versión de tu servidor AdGuard Home es demasiado antigua y no está soportada por AdGuard Home Manager. Necesitarás actualizar tu servidor AdGuard Home a una versión más actual para utilizar esta aplicación.",
+    "unsupportedServerVersion": "Advertencia de compatibilidad de versión",
+    "unsupportedServerVersionMessage": "La aplicación no pudo verificar por completo la compatibilidad de esta versión personalizada o antigua del servidor. La conexión se realizó correctamente, pero algunas funciones podrían no funcionar. Aun así, puedes continuar.",
     "yourVersion": "Tu versión: {version}",
     "minimumRequiredVersion": "Versión mínima requerida: {version}",
     "topUpstreams": "DNS de subida más frecuentes",
@@ -831,5 +831,6 @@
     "glinetDetectedMessage": "AdGuard en este router usa el acceso de administrador de GL.iNet. Cambia el método de acceso a GL.iNet y deja el puerto vacío.",
     "useGlinetLogin": "Usar acceso GL.iNet",
     "glinetNotFound": "No hay un acceso GL.iNet en esta dirección. Usa la dirección de administración del router y deja el puerto vacío.",
-    "glinetSessionRejected": "El router aceptó la contraseña, pero AdGuard rechazó la sesión."
+    "glinetSessionRejected": "El router aceptó la contraseña, pero AdGuard rechazó la sesión.",
+    "continueAnyway": "Continuar de todos modos"
 }
