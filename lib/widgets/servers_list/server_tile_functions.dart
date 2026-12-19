@@ -3,13 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:adguard_home_manager/l10n/app_localizations.dart';
 
 
-import 'package:adguard_home_manager/widgets/add_server/unsupported_version_modal.dart';
 import 'package:adguard_home_manager/widgets/servers_list/delete_modal.dart';
 import 'package:adguard_home_manager/widgets/add_server/add_server_functions.dart';
 
-import 'package:adguard_home_manager/config/globals.dart';
-import 'package:adguard_home_manager/config/minimum_server_version.dart';
-import 'package:adguard_home_manager/functions/compare_versions.dart';
 import 'package:adguard_home_manager/constants/enums.dart';
 import 'package:adguard_home_manager/functions/snackbar.dart';
 import 'package:adguard_home_manager/models/server_status.dart';
@@ -94,32 +90,6 @@ void connectToServer({
     if (serverStatus.successful == true) {
       final status = serverStatus.content as ServerStatus;
 
-      // Check if server version is supported
-      final validVersion = serverVersionIsAhead(
-        currentVersion: status.serverVersion, 
-        referenceVersion: MinimumServerVersion.stable,
-        referenceVersionBeta: MinimumServerVersion.beta
-      );
-      if (validVersion == false) {
-        process.close();
-        final continueAnyway = await showDialog<bool>(
-          context: globalNavigatorKey.currentContext!,
-          barrierDismissible: false,
-          builder: (dialogContext) => UnsupportedVersionModal(
-            serverVersion: status.serverVersion,
-            onClose: () {},
-            onContinue: () {},
-          ),
-        );
-        if (!context.mounted) return;
-        if (continueAnyway != true) {
-          statusProvider.setServerStatusLoad(
-            statusProvider.serverStatus != null ? LoadStatus.loaded : LoadStatus.error,
-          );
-          return;
-        }
-      }
-      
       serversProvider.setSelectedServer(server);
       statusProvider.setServerStatusData(
         data: status
